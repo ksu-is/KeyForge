@@ -16,4 +16,15 @@ def check_password(password):
     hasdigit = any(i.isdigit() for i in password)
     hasspecial = any(i in special for i in password)
 
-    
+    return {
+        "length" : length,
+        "upper": hasupper,
+        "lower": haslower,
+        "number": hasdigit,
+        "special": hasspecial}
+
+check = check_password(password)
+if all(check.values()):
+    print("valid")
+else:
+    print("invalid")
