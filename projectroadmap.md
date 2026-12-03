@@ -7,10 +7,10 @@
 
 # Sprint 2
 - [x] Create files
-- [ ] Add necessary imports
+- [x] Add necessary imports
 
 - [ ] Reuse compatible functions from reference
-- [ ] Begin with password validation rules
+- [x] Begin with password validation rules
 - [ ] Begin with password generator
 
 - [ ] Work with Encryption functions
