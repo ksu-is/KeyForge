@@ -4,7 +4,6 @@ import os
 import secrets
 import string
 from cryptography.fernet import Fernet, InvalidToken
-from dataclasses import dataclass
 import hashlib
 
 special = "!@#$%&*-_+?~." 

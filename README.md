@@ -3,7 +3,7 @@
 Keyforge is a secure password generator and manager that helps users create strong passwords and stores them by website/service for later retrieval
 
 # Features
-* Password strength analyzer
+* Secure password enforcement
 * Random password generator
 * Encrypted storage
 * Password lookup

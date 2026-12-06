@@ -9,14 +9,14 @@
 - [x] Create files
 - [x] Add necessary imports
 
-- [ ] Reuse compatible functions from reference
+- [x] Reuse compatible functions from reference
 - [x] Begin with password validation rules
-- [ ] Begin with password generator
+- [x] Begin with password generator
 
-- [ ] Work with Encryption functions
-- [ ] Work with master key creation and handling
+- [x] Work with Encryption functions
+- [x] Work with master key creation and handling
 
-- [ ] Create the necessary csv
-- [ ] Build the storage functions
+- [x] Create the necessary csv
+- [x] Build the storage functions
 
 - [ ] use tkinter to build the gui
