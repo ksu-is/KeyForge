@@ -12,3 +12,7 @@ Keyforge is a secure password generator and manager that helps users create stro
 * Tkinter
 * secrets
 * cryptography
+
+# Referenced projects
+https://github.com/ksu-is/Password-Manager-Ben-Ingram
+https://github.com/ksu-is/Random-number-generator
