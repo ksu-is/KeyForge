@@ -290,12 +290,6 @@ class KeyForgeGUI:
 
         ttk.Button(
             actions,
-            text="Edit",
-            command=self.edit_account
-        ).pack(side="left", padx=7)
-
-        ttk.Button(
-            actions,
             text="Delete",
             command=self.delete_account
         ).pack(side="left")
@@ -417,31 +411,7 @@ class KeyForgeGUI:
         except Exception as error:
             messagebox.showerror("Read failed", str(error))
 
-    def edit_account(self):
-        selected = self.selected_account()
-
-        if not selected:
-            return
-
-        try:
-            credentials = storage.load_data(self.key)
-
-            for account in credentials:
-                if (account.service, account.username) == tuple(selected):
-                    self.service.set(account.service)
-                    self.username.set(account.username)
-                    self.password.set(account.password)
-
-                    messagebox.showinfo(
-                        "Edit",
-                        "Edit the fields in the Create password tab, "
-                        "then click Save account."
-                    )
-                    return
-
-        except Exception as error:
-            messagebox.showerror("Read failed", str(error))
-
+    
     def delete_account(self):
         selected = self.selected_account()
 
@@ -470,6 +440,8 @@ class KeyForgeGUI:
 
 
 if __name__ == "__main__":
+    KeyForge.check_vault()
+
     root = tk.Tk()
     KeyForgeGUI(root)
     root.mainloop()
