@@ -114,3 +114,8 @@ def unlock_vault(master_password):
 
     return key
 
+# check if the vault.csv file exists, if it does not, delete it to prevent errors
+def check_vault():
+    if not os.path.isfile("master.json"):
+        if os.path.isfile("vault.csv"):
+            os.remove("vault.csv")

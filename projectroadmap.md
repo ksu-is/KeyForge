@@ -19,4 +19,4 @@
 - [x] Create the necessary csv
 - [x] Build the storage functions
 
-- [ ] use tkinter to build the gui
+- [x] use tkinter to build the gui
