@@ -1,7 +1,7 @@
 import csv
 import os
 from dataclasses import dataclass
-from KeyForge import encrypt_password, decrypt_password
+from main import encrypt_password, decrypt_password
 
 DB_FILE = os.path.join(os.path.dirname(__file__), "vault.csv")
 

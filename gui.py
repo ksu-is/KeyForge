@@ -4,7 +4,7 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
 
-import KeyForge
+import main
 import storage
 
 
@@ -31,7 +31,7 @@ class KeyForgeGUI:
 
     def show_login(self):
         self.clear()
-        setup = not KeyForge.master_exists()
+        setup = not main.master_exists()
 
         frame = ttk.Frame(self.root, padding=35)
         frame.pack(expand=True)
@@ -76,8 +76,8 @@ class KeyForgeGUI:
                     return
 
                 try:
-                    KeyForge.save_master(master)
-                    self.key = KeyForge.unlock_vault(master)
+                    main.save_master(master)
+                    self.key = main.unlock_vault(master)
                 except (OSError, ValueError) as error:
                     messagebox.showerror("Setup failed", str(error))
                     return
@@ -102,7 +102,7 @@ class KeyForgeGUI:
         else:
             def login():
                 try:
-                    self.key = KeyForge.unlock_vault(master_entry.get())
+                    self.key = main.unlock_vault(master_entry.get())
                 except (OSError, ValueError, KeyError) as error:
                     messagebox.showerror(
                         "Error",
@@ -300,7 +300,7 @@ class KeyForgeGUI:
         if not hasattr(self, "check_labels"):
             return
 
-        results = KeyForge.check_password(self.password.get())
+        results = main.check_password(self.password.get())
 
         for name, (widget, description) in self.check_labels.items():
             ok = results[name]
@@ -317,7 +317,7 @@ class KeyForgeGUI:
 
     def generate(self):
         try:
-            new_password = KeyForge.generate_password(self.length.get())
+            new_password = main.generate_password(self.length.get())
             self.password.set(new_password)
         except (ValueError, tk.TclError) as error:
             messagebox.showerror("Invalid length", str(error))
@@ -334,7 +334,7 @@ class KeyForgeGUI:
             )
             return
 
-        if not all(KeyForge.check_password(password).values()):
+        if not all(main.check_password(password).values()):
             messagebox.showerror(
                 "Invalid password",
                 "Meet all five password requirements first."
@@ -438,10 +438,3 @@ class KeyForgeGUI:
         self.password.set("")
         self.show_login()
 
-
-if __name__ == "__main__":
-    KeyForge.check_vault()
-
-    root = tk.Tk()
-    KeyForgeGUI(root)
-    root.mainloop()
